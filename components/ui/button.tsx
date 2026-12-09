@@ -29,7 +29,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  xs: "h-7 px-3 text-xs",
+  xs: "h-7 px-2 text-xs",
   sm: "h-9 px-3",
   md: "h-10 px-4",
 };

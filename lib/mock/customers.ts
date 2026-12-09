@@ -1,0 +1,66 @@
+import type { CustomerAccount } from "@/types/domain/customer";
+
+export const customerMetrics = {
+  registered: 24,
+  active: 23,
+  totalSpend: 1052.91,
+  blocked: 0,
+} as const;
+
+export const customerAccounts: CustomerAccount[] = [
+  {
+    id: "lrCe2OAhoBWrTHLRrg2kCOuZcc62",
+    name: "Kathiravan",
+    email: "srkathir93@gmail.com",
+    phone: "+919443276887",
+    location: null,
+    orders: 9,
+    spend: 999,
+    status: "Active",
+    joinedAt: "2026-11-28T09:15:00+05:30",
+  },
+  {
+    id: "FFbQSAppkJQ3YTpkeSffVKUxMq33",
+    name: "prakash s",
+    email: "ps8538273@gmail.com",
+    phone: "9843246947",
+    location: null,
+    orders: 12,
+    spend: 1240.5,
+    status: "Active",
+    joinedAt: "2026-11-24T14:40:00+05:30",
+  },
+  {
+    id: "q0Rwbcz6gxMkcgWxOQwjgUqNQ0j2",
+    name: "Raj Raje",
+    email: "rajjo6784@gmail.com",
+    phone: "+919884847223",
+    location: null,
+    orders: 8,
+    spend: 829,
+    status: "Active",
+    joinedAt: "2026-11-21T11:05:00+05:30",
+  },
+  {
+    id: "OGFLEpeITjZK39zG11XEU3rJt9k2",
+    name: "Senthilkumar Jayabalan",
+    email: "harsath.senthil@gmail.com",
+    phone: null,
+    location: null,
+    orders: 1,
+    spend: 2118,
+    status: "Active",
+    joinedAt: "2026-11-18T18:20:00+05:30",
+  },
+  {
+    id: "cFLBPUQ3muZgb4uGDCwyVzU5DBc2",
+    name: "SANTHOSH KUMAR B M",
+    email: "bmsanthosh81@gmail.com",
+    phone: null,
+    location: null,
+    orders: 28,
+    spend: 1240.5,
+    status: "Active",
+    joinedAt: "2026-11-12T08:50:00+05:30",
+  },
+];

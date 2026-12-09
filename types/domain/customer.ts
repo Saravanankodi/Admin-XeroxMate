@@ -11,3 +11,15 @@ export interface CustomerSummary {
   spend: number;
   status: CustomerStatus;
 }
+
+export interface CustomerAccount {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  location: string | null;
+  orders: number;
+  spend: number;
+  status: CustomerStatus;
+  joinedAt: string;
+}

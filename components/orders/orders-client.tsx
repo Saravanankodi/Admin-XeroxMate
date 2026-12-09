@@ -70,7 +70,7 @@ function FilterSelect({
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-[34px] min-w-[130px] rounded-[12px] border border-line bg-surface-soft px-3 pr-8 font-display text-xs font-semibold tracking-[0.2px] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      className="h-8.5 min-w-30 rounded-[12px] border border-line bg-surface-soft px-3 pr-4 font-display text-xs font-semibold tracking-[0.2px] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
     >
       {options.map((option) => (
         <option key={option.value} value={option.value}>
@@ -121,7 +121,7 @@ export function OrdersClient() {
             placeholder="Search by Order ID, customer, shop, or status..."
             aria-label="Search orders"
             className={cn(
-              "h-[38px] w-full rounded-[12px] border border-line bg-surface-soft pl-9 pr-9 font-body text-[13px] text-ink placeholder:text-ink-soft",
+              "h-9.5 w-full rounded-[12px] border border-line bg-surface-soft pl-9 pr-9 font-body text-sm text-ink placeholder:text-ink-soft",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
             )}
           />
@@ -144,6 +144,7 @@ export function OrdersClient() {
 
         <Button
           variant="secondary"
+          size="xs"
           iconOnly
           className="h-9 w-9 border border-line bg-surface-soft"
           aria-label={`Sort ${direction === "desc" ? "descending" : "ascending"}`}

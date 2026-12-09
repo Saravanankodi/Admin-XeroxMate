@@ -71,7 +71,7 @@ const columns: Column<OrderRecord>[] = [
       return (
         <Badge
           tone={style.tone}
-          className="rounded-[10px] px-2 py-0.5 font-display text-[11px] font-semibold leading-[14px] tracking-[0.3px]"
+          className="rounded-nav px-2 py-0.5 font-display text-[11px] font-semibold leading-3.5 tracking-[0.3px]"
         >
           {style.label}
         </Badge>

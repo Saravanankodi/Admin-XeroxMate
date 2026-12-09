@@ -2,11 +2,13 @@ import { cn } from "@/lib/cn";
 import { getInitials } from "@/utils/initials";
 
 export type AvatarSize = "sm" | "md" | "lg";
+export type AvatarTone = "soft" | "brand" | "primary";
 
 export interface AvatarProps {
   name: string;
   src?: string;
   size?: AvatarSize;
+  tone?: AvatarTone;
   className?: string;
 }
 
@@ -16,10 +18,23 @@ const sizeClasses: Record<AvatarSize, string> = {
   lg: "size-14 text-lg",
 };
 
-export function Avatar({ name, src, size = "md", className }: AvatarProps) {
+const toneClasses: Record<AvatarTone, string> = {
+  soft: "bg-brand-tint text-brand",
+  brand: "bg-brand text-white",
+  primary: "bg-primary text-white",
+};
+
+export function Avatar({
+  name,
+  src,
+  size = "md",
+  tone = "soft",
+  className,
+}: AvatarProps) {
   const baseClasses = cn(
-    "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-tint font-display font-bold text-brand",
+    "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-display font-bold",
     sizeClasses[size],
+    toneClasses[tone],
     className,
   );
 

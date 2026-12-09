@@ -71,7 +71,7 @@ export function DataTable<T>({
                 className={cn(
                   "whitespace-nowrap border-b border-line font-display font-semibold text-black",
                   compact
-                    ? "px-2.5 py-3 text-xs leading-[14px] tracking-label uppercase"
+                    ? "px-2.5 py-3 text-xs leading-3.5 tracking-label uppercase"
                     : "px-4 py-3 text-[13px] leading-4 tracking-[0.2px]",
                   alignClasses[
                     column.align ?? (columnIndex === 0 ? "left" : "center")
