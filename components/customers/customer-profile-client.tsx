@@ -110,22 +110,23 @@ function CustomerPaymentCard({ customer }: { customer: CustomerProfile }) {
     <SectionCard title="Payout & Refund Details" badge={<Badge tone="success" dot>Instant UPI Live</Badge>}>
       <div className="space-y-4 p-4">
         <div className="rounded-panel border border-primary/15 bg-brand-tint/30 p-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+          <div className="flex items-center gap-2 text-sm font-semibold text-ink ">
             <WalletCards className="size-4 text-brand" /> Instant UPI Transfer
             <Badge tone="success">Default</Badge>
           </div>
           <p className="mt-1 text-xs text-ink-muted">Google Pay, PhonePe, Paytm, BHIM</p>
+        </div>
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <div>
+            <div className="rounded-panel border border-primary/15 bg-brand-tint/30 p-3">
               <p className="text-[11px] font-semibold uppercase tracking-label text-ink-muted">Registered UPI ID</p>
               <p className="mt-1 break-all text-sm font-semibold text-ink">{customer.upiId || "Not linked"}</p>
             </div>
-            <div>
+            <div className="rounded-panel border border-primary/15 bg-brand-tint/30 p-3">
               <p className="text-[11px] font-semibold uppercase tracking-label text-ink-muted">Wallet Balance</p>
               <p className="mt-1 font-display text-xl font-bold text-brand">{formatCurrency(customer.walletBalance ?? 0)}</p>
             </div>
           </div>
-        </div>
+        
         <div>
           <h3 className="mb-2 text-xs font-bold uppercase tracking-label text-ink-soft">Recent Refund Payouts</h3>
           {customer.refunds.map((refund) => (

@@ -122,11 +122,9 @@ export function ShopkeeperDetailsClient({
 
       <SectionCard
         title="Admin Status Controls"
-        bodyClassName="p-4"
         action={
           <div className="flex flex-wrap gap-2">
             <Button
-              variant="secondary"
               size="sm"
               leftIcon={<ShieldCheck aria-hidden="true" className="size-4" />}
               onClick={markVerified}
@@ -135,6 +133,7 @@ export function ShopkeeperDetailsClient({
               Mark Docs Verified
             </Button>
             <Button
+              variant="success"
               size="sm"
               leftIcon={<CheckCircle2 aria-hidden="true" className="size-4" />}
               onClick={approveShop}

@@ -14,6 +14,7 @@ import {
   Users,
   X,
   MapPin,
+  StarIcon,
 } from "lucide-react";
 import type { FormEvent } from "react";
 import { DataTable } from "@/components/data";
@@ -106,10 +107,12 @@ export function ShopkeepersClient() {
             >
               {row.name}
             </Link>
-            <p className="mt-0.5 text-xs text-ink-muted">{row.owner}</p>
+            <div className="flex gap-1">
+            <p className="mt-0.5 text-xs text-ink-muted">{row.owner}</p> • 
             <p className="mt-0.5 truncate font-mono text-[10px] text-ink-muted">
               {row.id}
             </p>
+            </div>
           </div>
         </div>
       ),
@@ -157,7 +160,13 @@ export function ShopkeepersClient() {
       minWidth: "9rem",
       align: "center",
       cell: (row) => (
-        <span className="flex flex-col items-center gap-0.5 whitespace-nowrap font-display text-xs font-semibold text-brand"><span>{row.orders} orders</span><span>{formatCurrency(row.revenue)}</span></span>
+        <span className="flex flex-col items-center gap-0.5 whitespace-nowrap font-display text-xs font-semibold text-brand">
+          <span>{formatCurrency(row.revenue)}</span>
+          <div className="flex flex-wrap items-center justify-center gap-1 text-ink-soft">
+            <span>{row.orders} orders</span> • 
+            <span className="flex gap-1">{row.rating} <StarIcon className="size-3.5 text-brand fill-brand" /></span>
+          </div>
+        </span>
       ),
     },
     {
@@ -167,7 +176,7 @@ export function ShopkeepersClient() {
       cell: (row) => (
         <Link
           href={`/shopkeepers/${encodeURIComponent(row.id)}`}
-          className="inline-flex items-center gap-1 whitespace-nowrap rounded-nav px-2 py-1.5 font-display text-xs font-semibold text-primary hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-1.5 font-display text-xs font-semibold text-primary hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-panel border border-primary/15 bg-brand-tint/30 p-3"
           aria-label={`View ${row.name}`}
         >
           View <ChevronDown aria-hidden="true" className="size-3.5 -rotate-90" />
@@ -198,6 +207,7 @@ export function ShopkeepersClient() {
       verification: "Unverified",
       orders: 0,
       revenue: 0,
+      rating: 0,
     };
 
     setRows((current) => [record, ...current]);
@@ -289,11 +299,10 @@ export function ShopkeepersClient() {
                   type="button"
                   aria-pressed={filter === item.label}
                   onClick={() => setFilter(item.label)}
-                  className={`rounded-pill border px-3 py-2 font-display text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
-                    filter === item.label
-                      ? "border-brand bg-brand text-white"
-                      : "border-line bg-surface text-ink-soft hover:bg-brand-soft hover:text-brand"
-                  }`}
+                  className={`rounded-pill border px-3 py-2 font-display text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${filter === item.label
+                    ? "border-brand bg-brand text-white"
+                    : "border-line bg-surface text-ink-soft hover:bg-brand-soft hover:text-brand"
+                    }`}
                 >
                   {item.label} ({item.count})
                 </button>

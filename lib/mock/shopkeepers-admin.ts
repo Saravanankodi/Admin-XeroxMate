@@ -26,6 +26,7 @@ export const shopkeeperDirectory: ShopkeeperDirectoryRecord[] = [
     verification: "Unverified",
     orders: 0,
     revenue: 0,
+    rating:0,
   },
   {
     id: "shop-qPOYFIX",
@@ -38,6 +39,7 @@ export const shopkeeperDirectory: ShopkeeperDirectoryRecord[] = [
     verification: "Verified",
     orders: 0,
     revenue: 0,
+    rating:0,
   },
   {
     id: "shop-ae9zA6fc",
@@ -50,6 +52,7 @@ export const shopkeeperDirectory: ShopkeeperDirectoryRecord[] = [
     verification: "Verified",
     orders: 0,
     revenue: 0,
+    rating:0,
   },
   {
     id: "shop-6nG9cwvT",
@@ -62,6 +65,7 @@ export const shopkeeperDirectory: ShopkeeperDirectoryRecord[] = [
     verification: "Verified",
     orders: 2,
     revenue: 6.83,
+    rating:0,
   },
   {
     id: "shop-fDT9A6TI",
@@ -74,6 +78,7 @@ export const shopkeeperDirectory: ShopkeeperDirectoryRecord[] = [
     verification: "Verified",
     orders: 0,
     revenue: 0,
+    rating:0,
   },
 ];
 
@@ -88,6 +93,7 @@ const akPrinter: ShopkeeperRecord = {
   verification: "Unverified",
   orders: 0,
   revenue: 0,
+  rating: 0,
   profile: {
     email: "akprinter.kumbakonam@gmail.com",
     phone: "+91 9629941440",
@@ -103,7 +109,7 @@ const akPrinter: ShopkeeperRecord = {
       activeOrders: 0,
       totalOrders: 0,
       cancelledOrders: 0,
-      rating: 0,
+      rating:0,
       averageOrder: 0,
     },
     paymentOptions: [

@@ -7,7 +7,8 @@ export type ButtonVariant =
   | "ghost"
   | "warning"
   | "danger"
-  | "inverse";
+  | "inverse"
+| "success";
 
 export type ButtonSize = "xs" | "sm" | "md";
 
@@ -20,11 +21,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-white hover:bg-primary/90",
+  primary: "bg-primary text-white hover:bg-primary/80",
   secondary: "bg-brand-soft text-brand hover:bg-brand-tint",
   ghost: "text-ink-soft hover:bg-brand-soft hover:text-brand",
   warning: "bg-warning-soft text-warning-strong hover:bg-warning-soft/70",
-  danger: "bg-danger-soft text-danger-strong hover:bg-danger/10",
+  danger: "bg-danger-soft text-danger-strong hover:bg-danger/20",
+  success: "bg-success-strong text-white hover:bg-success/90",
   inverse: "bg-white text-brand hover:bg-white/90",
 };
 

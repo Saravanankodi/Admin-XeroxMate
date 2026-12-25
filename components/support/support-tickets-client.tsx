@@ -87,7 +87,7 @@ export function SupportTicketsClient() {
 
   return (
     <div className="flex flex-col gap-5">
-      <header className="flex flex-wrap items-start justify-between gap-4">
+      <header className="flex  items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display text-[32px] font-bold leading-10 tracking-heading text-brand">
@@ -101,7 +101,7 @@ export function SupportTicketsClient() {
             Track customer-raised print quality defects, pickup OTP issues, refund queries, and shop closure reports within the 12-minute SLA.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 items-center justify-end">
           <a
             href={`tel:${supportSummary.helpline.replace(/\s/g, "")}`}
             className="inline-flex h-10 items-center gap-2 rounded-nav border border-line bg-surface px-3 font-display text-sm font-semibold text-primary"
@@ -329,10 +329,12 @@ function SupportTicketRow({
         </p>
       </td>
       <td className="px-4 py-3 align-middle">
-        <Badge tone={ticket.raisedByType === "Customer" ? "brand" : "warning"} className="mb-1">
+       <div className="flex  gap-0.5">
+         <Badge tone={ticket.raisedByType === "Customer" ? "brand" : "warning"} className="mb-1">
           {ticket.raisedByType}
         </Badge>
         <p className="font-display text-sm font-bold text-ink">{ticket.raisedBy}</p>
+        </div>
         <p className="mt-1 text-xs text-ink-soft">{ticket.raisedMeta}</p>
       </td>
       <td className="px-4 py-3 align-middle">

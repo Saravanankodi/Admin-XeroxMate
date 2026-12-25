@@ -111,7 +111,7 @@ export function HubReviewDetailsClient({ hub }: { hub: HubReviewDetails }) {
       </header>
 
       <div className="grid gap-4 xl:grid-cols-[0.8fr_1.2fr]">
-        <Card className="flex h-[257px] flex-col justify-between rounded-card  bg-violet-950 p-6 text-white">
+        <Card className="flex h-[257px] flex-col justify-between rounded-card  bg-brand p-6 text-white">
           <div className="flex items-start justify-between">
             <p className="font-display text-sm font-bold text-white">Store Rating Score</p>
             {hub.tier ? (

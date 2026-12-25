@@ -17,6 +17,7 @@ export interface ShopkeeperDirectoryRecord {
   verification: ShopkeeperVerification;
   orders: number;
   revenue: number;
+  rating: number;
 }
 
 export interface ShopkeeperKycImage {

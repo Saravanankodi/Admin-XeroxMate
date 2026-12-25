@@ -53,8 +53,16 @@ export function PayoutDetailClient({ request }: { request: PayoutRequest }) {
           </Card>
 
           <Card className="p-5">
-            <h2 className="font-display text-sm font-bold uppercase tracking-label text-brand">IMPS Dispatch &amp; Authorization</h2>
-            <p className="mt-3 font-display text-xs font-bold uppercase tracking-label text-ink-muted">RazorpayX T+0 Node</p>
+            <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
+              <h2 className="font-display text-sm font-bold uppercase tracking-label text-ink-muted">IMPS Dispatch &amp; Authorization</h2>
+              <p className="mt-3 font-display text-xs font-bold uppercase tracking-label text-ink-muted">RazorpayX T+0 Node</p>
+            </div>
+            <h2 className="font-display text-sm font-bold uppercase my-3 tracking-label text-brand">Settlement Advice Note (Shown in Merchant Wallet)</h2>
+            <div className="flex  rounded-panel border border-primary/15 bg-brand-tint/30 items-center justify-start p-3">
+              <p className=" font-body text-xs font-normal  tracking-label text-black">
+                Batch PAY-904 cleared — 34 completed campus print orders verified with 0%
+                commission.</p>
+            </div>
             <label className="mt-4 flex gap-2 text-sm text-ink-soft">
               <input type="checkbox" checked={sms} onChange={(event) => setSms(event.target.checked)} />
               Send UTR confirmation via SMS &amp; Merchant App
@@ -67,16 +75,16 @@ export function PayoutDetailClient({ request }: { request: PayoutRequest }) {
               <Button variant="secondary" onClick={() => setNotice("Payout moved to On Hold in local mock state.")}>Put on Hold</Button>
               <Button className="flex-1" onClick={release}>Confirm &amp; Release {formatCurrency(request.amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} IMPS</Button>
             </div>
-            <p className="mt-3 text-xs font-semibold text-ink-muted">
-              Local demo action — no real bank transfer or settlement will occur.
-            </p>
+
             {notice ? <p role="status" className="mt-3 rounded-panel bg-warning-soft px-3 py-2 text-xs text-warning-strong">{notice}</p> : null}
           </Card>
         </div>
 
         <div className="flex flex-col gap-5">
           <Card className="p-5">
-            <h2 className="font-display text-sm font-bold uppercase tracking-label text-brand">Beneficiary Bank &amp; KYC</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-sm font-bold uppercase tracking-label text-brand">Beneficiary Bank &amp; KYC</h2>
+              {hub ? <Link href={`/shopkeepers/${encodeURIComponent(hub.id)}`} className=" inline-flex text-xs font-bold text-primary">View Hub</Link> : <p className="mt-4 text-xs text-ink-muted">Hub profile unavailable in local data.</p>}</div>
             <div className="mt-4 flex items-center gap-3">
               <Avatar name={request.shopName} size="md" tone="brand" />
               <div>
@@ -84,7 +92,7 @@ export function PayoutDetailClient({ request }: { request: PayoutRequest }) {
                 <p className="text-xs text-ink-muted">HUB-{request.hubCode} • Owner: {request.ownerName}</p>
               </div>
             </div>
-            <div className="mt-4 space-y-3 text-sm">
+            <div className="mt-4 space-y-3 text-sm rounded-panel border border-primary/15 bg-brand-tint/30 p-3">
               <PayoutInfo label="Bank Name" value={request.bankName} />
               <PayoutInfo label="Account Number" value={`•••• •••• ${request.accountSuffix}`} />
               <PayoutInfo label="IFSC Code" value={request.ifsc} />
@@ -94,12 +102,12 @@ export function PayoutDetailClient({ request }: { request: PayoutRequest }) {
 
           <Card className="p-5">
             <h2 className="font-display text-sm font-bold uppercase tracking-label text-brand">Pre-Dispatch Gateway Checks</h2>
-            <div className="mt-4 space-y-3 text-sm">
+            <div className="mt-4 space-y-3 text-sm rounded-panel border border-primary/15 bg-brand-tint/30 p-3">
               <PayoutInfo label="Escrow Pool Balance" value="₹64,120.00 (OK)" green />
               <PayoutInfo label="Counter Cash Offset" value="₹0.00 Due" green />
               <PayoutInfo label="Open Disputes" value="0 Active" green />
             </div>
-            {hub ? <Link href={`/shopkeepers/${encodeURIComponent(hub.id)}`} className="mt-4 inline-flex text-xs font-bold text-primary">View Hub</Link> : <p className="mt-4 text-xs text-ink-muted">Hub profile unavailable in local data.</p>}
+
           </Card>
         </div>
       </div>

@@ -63,17 +63,18 @@ export function PayoutRequestsClient() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="h-[142px] border-brand bg-brand p-5 text-white">
-          <p className="font-display text-sm font-semibold text-brand-tint">Total Requested Pool</p>
-          <p className="mt-3 font-mono text-3xl font-bold">₹18,420.50</p>
+          <p className="font-display text-sm font-semibold text-white">Total Requested Pool</p>
+          <p className="mt-3 font-display text-3xl font-bold">₹18,420.50</p>
+          <p className="mt-2 text-xs text-white">Auto-Sweep fallback: 11:30 PM</p>
         </Card>
         <Card className="h-[142px] p-5">
           <p className="font-display text-sm font-semibold text-ink-soft">Pending Requests</p>
           <p className="mt-3 font-display text-3xl font-bold text-brand">5</p>
-          <p className="mt-2 text-xs text-ink-muted">Auto-Sweep fallback: 11:30 PM</p>
+          <p className="mt-2 text-xs text-[#92400E]">All KYC & Penny-Drop Verified</p>
         </Card>
         <Card className="h-[142px] p-5">
           <p className="font-display text-sm font-semibold text-ink-soft">Settled Today</p>
-          <p className="mt-3 font-mono text-3xl font-bold text-success-strong">₹31,240.00</p>
+          <p className="mt-3 font-display text-3xl font-bold text-success-strong">₹31,240.00</p>
           <p className="mt-2 text-xs text-ink-muted">19 IMPS batches cleared</p>
         </Card>
       </div>
@@ -87,9 +88,8 @@ export function PayoutRequestsClient() {
                 type="button"
                 aria-pressed={tab === item}
                 onClick={() => setTab(item)}
-                className={`rounded-nav px-3 py-2 font-display text-xs font-semibold ${
-                  tab === item ? "bg-brand text-white" : "border border-line text-ink-soft"
-                }`}
+                className={`rounded-nav px-3 py-2 font-display text-xs font-semibold ${tab === item ? "bg-brand text-white" : "border border-line text-ink-soft"
+                  }`}
               >
                 {item} ({item === "Pending" ? 5 : item === "Settled" ? 42 : 0})
               </button>
@@ -138,14 +138,18 @@ export function PayoutRequestsClient() {
                     />
                   </td>
                   <td className="px-5 py-3">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-start gap-3">
                       <Avatar name={request.shopName} size="sm" tone="brand" />
-                      <div>
-                        <p className="font-mono text-xs font-bold text-primary">{request.id}</p>
-                        <p className="mt-1 font-display text-sm font-bold text-brand">{request.shopName}</p>
-                        <p className="mt-1 text-xs text-ink-muted">{request.ownerName}</p>
+                      <div className="flex min-w-0 flex-col gap-1 items-start justify-start">
+                        <div className="flex gap-1 items-center justify-start">
+                          <p className="font-mono text-xs font-bold text-primary">{request.id}</p>
+                          <Badge tone="success" className="ml-2">KYC Verified</Badge>
+                        </div>
+                        <div className="flex gap-1 items-center justify-start">
+                          <p className="mt-1 font-display text-sm font-bold text-brand">{request.shopName}</p> •
+                          <p className="mt-1 text-xs text-ink-muted">{request.ownerName}</p>
+                        </div>
                       </div>
-                      <Badge tone="success" className="ml-2">KYC Verified</Badge>
                     </div>
                   </td>
                   <td className="px-4 py-3">

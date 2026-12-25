@@ -12,7 +12,7 @@ export interface DetailRowProps {
 
 export function DetailRow({ icon, label, value, className }: DetailRowProps) {
   return (
-    <div className={cn("flex items-start gap-3", className)}>
+    <div className={cn("flex items-start gap-3 rounded-panel border border-primary/15 bg-brand-tint/30 p-3", className)}>
       {icon ? <IconTile icon={icon} size="sm" tone="brand" /> : null}
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="font-display text-xs font-semibold uppercase tracking-label text-ink-muted">
