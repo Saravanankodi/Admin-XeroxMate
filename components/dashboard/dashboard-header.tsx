@@ -1,7 +1,26 @@
+"use client";
+
 import { CalendarDays, Download } from "lucide-react";
 import { Button } from "@/components/ui";
+import { downloadCsv } from "@/utils/export-csv";
 
 export function DashboardHeader() {
+  function exportAudit() {
+    downloadCsv(
+      "xeroxmate-daily-audit.csv",
+      [
+        { header: "Metric", value: (row) => row.metric },
+        { header: "Value", value: (row) => row.value },
+      ],
+      [
+        { metric: "Today's Gross GMV", value: "₹42,890" },
+        { metric: "Active Print Jobs", value: "128" },
+        { metric: "Active Shops", value: "128" },
+        { metric: "Active Customers", value: "1420" },
+        { metric: "Pending Payouts", value: "₹18,420" },
+      ],
+    );
+  }
   return (
     <header className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -22,6 +41,7 @@ export function DashboardHeader() {
         <Button
           className="h-[34px] px-4 text-[13px]"
           leftIcon={<Download aria-hidden="true" className="size-4" />}
+          onClick={exportAudit}
         >
           Export Daily Audit
         </Button>
@@ -29,3 +49,4 @@ export function DashboardHeader() {
     </header>
   );
 }
+

@@ -1,4 +1,4 @@
-import { Printer } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 
 export interface BrandProps {
@@ -9,35 +9,19 @@ export interface BrandProps {
 
 export function Brand({ compact = false, inverse = false, className }: BrandProps) {
   return (
-    <span className={cn("inline-flex min-w-0 items-center gap-2", className)}>
-      <span
+    <span className={cn("inline-flex min-w-0 items-center", className)}>
+      <Image
+        src="/xeroxmate-brand.png"
+        alt="XeroxMate Admin Operations"
+        width={322}
+        height={105}
+        priority
         className={cn(
-          "inline-flex size-9 shrink-0 items-center justify-center rounded-[10px]",
-          inverse ? "bg-white/10 text-white" : "bg-brand text-white",
+          "h-[52px] w-[160px] shrink-0 object-contain object-left",
+          compact && "h-[46px] w-[142px]",
+          inverse && "rounded bg-white",
         )}
-      >
-        <Printer aria-hidden="true" className="size-4" strokeWidth={1.8} />
-      </span>
-      <span className="flex min-w-0 flex-col">
-        <span
-          className={cn(
-            "truncate font-display text-base font-semibold leading-6 tracking-[-0.4px]",
-            inverse ? "text-white" : "text-brand",
-          )}
-        >
-          XeroxMate
-        </span>
-        {compact ? null : (
-          <span
-            className={cn(
-              "truncate font-body text-xs leading-4 tracking-[0.1px]",
-              inverse ? "text-white/70" : "text-ink-soft",
-            )}
-          >
-            Admin Operations
-          </span>
-        )}
-      </span>
+      />
     </span>
   );
 }

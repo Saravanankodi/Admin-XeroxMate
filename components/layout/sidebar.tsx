@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOut, Menu, X } from "lucide-react";
@@ -12,8 +12,22 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function SidebarFallback() {
+  return (
+    <div className="flex flex-1 flex-col gap-2">
+      {adminNavigation.map((item) => (
+        <div
+          key={item.href}
+          className="h-10 animate-pulse rounded-nav bg-brand-soft/60"
+        />
+      ))}
+    </div>
+  );
+}
+
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const [signedOut, setSignedOut] = useState(false);
 
   return (
     <>
@@ -68,11 +82,17 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </div>
         <button
           type="button"
+          onClick={() => setSignedOut(true)}
           className="flex items-center gap-2 rounded-nav px-3 py-2 text-left font-display text-[13px] font-semibold leading-[18px] text-danger transition-colors hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/30"
         >
           <LogOut aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.8} />
           Sign Out
         </button>
+        {signedOut ? (
+          <p role="status" className="rounded-panel bg-warning-soft px-3 py-2 text-xs text-warning-strong">
+            Signed out in this local demo. No server session was changed.
+          </p>
+        ) : null}
       </div>
     </>
   );
@@ -96,7 +116,9 @@ export function Sidebar() {
       </div>
 
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[var(--layout-sidebar-width)] flex-col border-r border-line bg-surface p-4 lg:flex">
-        <SidebarContent />
+        <Suspense fallback={<SidebarFallback />}>
+          <SidebarContent />
+        </Suspense>
       </aside>
 
       {open ? (
@@ -116,7 +138,9 @@ export function Sidebar() {
             >
               <X aria-hidden="true" className="size-5" />
             </button>
-            <SidebarContent onNavigate={() => setOpen(false)} />
+            <Suspense fallback={<SidebarFallback />}>
+              <SidebarContent onNavigate={() => setOpen(false)} />
+            </Suspense>
           </aside>
         </div>
       ) : null}

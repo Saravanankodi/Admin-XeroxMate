@@ -103,9 +103,9 @@ export function getOrderDetail(id: string): OrderDetail {
       },
     ],
     billing: {
-      printingSubtotal: 2.31,
+      printingSubtotal: 2.25,
       deliveryFee: 0,
-      additionalCharges: 0,
+      additionalCharges: 0.06,
       total: 2.31,
     },
     payment: {

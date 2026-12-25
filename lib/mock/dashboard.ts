@@ -34,7 +34,7 @@ export const dashboardMetrics: DashboardMetric[] = [
     value: "₹42,890",
     icon: "wallet",
     iconTone: "brand",
-    delta: { label: "+12.4%", tone: "success" },
+    delta: { label: "+18.4%", tone: "success" },
     subLabel: "78% via UPI Auto-Collect",
   },
   {
@@ -61,7 +61,7 @@ export const dashboardMetrics: DashboardMetric[] = [
     value: "1,420",
     icon: "users",
     iconTone: "brand",
-    delta: { label: "+8.2%", tone: "success" },
+    delta: { label: "+64 today", tone: "success" },
     subLabel: "14 university campuses",
   },
   {

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Sanchez, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  weight: "300 700",
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const sanchez = Sanchez({
+const sanchez = localFont({
+  src: "./fonts/sanchez-latin.woff2",
   variable: "--font-sanchez",
   weight: "400",
-  subsets: ["latin"],
   display: "swap",
 });
 

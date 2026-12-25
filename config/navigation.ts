@@ -38,7 +38,7 @@ export const adminNavigation: AdminNavItem[] = [
     label: "Payout Requests",
     href: "/payout-requests",
     icon: Banknote,
-    badge: 1,
+    badge: 5,
     badgeTone: "warning",
   },
 ];

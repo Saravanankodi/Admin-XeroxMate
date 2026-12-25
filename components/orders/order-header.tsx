@@ -1,7 +1,29 @@
+"use client";
+
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui";
+import { orders } from "@/lib/mock/orders";
+import { downloadCsv } from "@/utils/export-csv";
 
 export function OrderHeader() {
+  function exportOrders() {
+    downloadCsv(
+      "xeroxmate-orders.csv",
+      [
+        { header: "Order ID", value: (row) => row.id },
+        { header: "Created At", value: (row) => row.createdAt },
+        { header: "Customer", value: (row) => row.customerName },
+        { header: "Phone", value: (row) => row.customerPhone },
+        { header: "Shopkeeper", value: (row) => row.shopName },
+        { header: "Print Specs", value: (row) => row.printSpecs },
+        { header: "Delivery", value: (row) => row.deliveryType },
+        { header: "Amount", value: (row) => row.amount },
+        { header: "Payment", value: (row) => row.paymentStatus },
+        { header: "Status", value: (row) => row.status },
+      ],
+      orders,
+    );
+  }
   return (
     <header className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex flex-col gap-1">
@@ -22,9 +44,11 @@ export function OrderHeader() {
         variant="secondary"
         className="h-9 border border-line bg-surface px-4 text-[13px] text-brand"
         leftIcon={<Download aria-hidden="true" className="size-4" />}
+        onClick={exportOrders}
       >
         Export Orders
       </Button>
     </header>
   );
 }
+
